@@ -74,19 +74,21 @@
     var tones = {};
     state.items.forEach(function (m) { tones[m.tone || 'neutral'] = true; });
 
-    $('sTotal').textContent = window.App ? window.App.num(total) : total;
-    $('sUnread').textContent = window.App ? window.App.num(unread) : unread;
-    $('sToday').textContent = window.App ? window.App.num(today) : today;
-    $('sTones').textContent = window.App ? window.App.num(Object.keys(tones).length) : Object.keys(tones).length;
+    // أرقام اللوحة بالأرقام اللاتينية: الصفر العربي (٠) بيبان كأنه نقطة،
+    // والكارت بيبقى شكله فاضي. الأرقام هنا بيانات مش نص.
+    var dnum = function (n) { return String(n); };
+    $('sTotal').textContent = dnum(total);
+    $('sUnread').textContent = dnum(unread);
+    $('sToday').textContent = dnum(today);
+    $('sTones').textContent = dnum(Object.keys(tones).length);
 
-    var num = function (n) { return window.App ? window.App.num(n) : n; };
-    if ($('cAll')) { $('cAll').textContent = num(total); }
-    if ($('cUnread')) { $('cUnread').textContent = num(unread); }
-    if ($('cRead')) { $('cRead').textContent = num(total - unread); }
+    if ($('cAll')) { $('cAll').textContent = dnum(total); }
+    if ($('cUnread')) { $('cUnread').textContent = dnum(unread); }
+    if ($('cRead')) { $('cRead').textContent = dnum(total - unread); }
 
-    $('cAll').textContent = window.App ? window.App.num(total) : total;
-    $('cUnread').textContent = window.App ? window.App.num(unread) : unread;
-    $('cRead').textContent = window.App ? window.App.num(total - unread) : (total - unread);
+    $('cAll').textContent = dnum(total);
+    $('cUnread').textContent = dnum(unread);
+    $('cRead').textContent = dnum(total - unread);
   }
 
   function paintList() {
