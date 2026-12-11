@@ -97,6 +97,43 @@
       'detail.unread': 'علّم كغير مقروء',
       'detail.close': 'إغلاق',
       'detail.noname': 'من غير اسم',
+      'meet.eyebrow': '١٢/١٢ · خطوة ٢ من ٣',
+      'meet.h1': 'تعرفني من إمتى؟',
+      'meet.lede': 'التاريخ بيدخل في خطابك وفي العدّاد. لو مش فاكره بالظبط، اختار الأقرب.',
+      'meet.exact': 'تاريخ كامل',
+      'meet.approx': 'شهر وسنة',
+      'meet.unknown': 'مش فاكر التاريخ بالظبط',
+      'meet.day': 'اليوم',
+      'meet.month': 'الشهر',
+      'meet.year': 'السنة',
+      'meet.monthA': 'الشهر (تقريبي)',
+      'meet.cta': 'متابعة',
+      'meet.hint': 'مفيش مشكلة، هنكمل من غير تاريخ.',
+      'rel.eyebrow': '١٢/١٢ · خطوة ٣ من ٣',
+      'rel.h1': 'إيه علاقتنا ببعض؟',
+      'rel.lede': 'اختار اللي أقرب لك. مفيش استنتاج من الاسم، الاختيار اختيارك.',
+      'rel.cta': 'كمّل',
+      'gift.eyebrow': 'هدية سرية',
+      'gift.h1': 'في حاجة مستنياك',
+      'gift.lede': 'دوس على العلبة تفتح. لو معاك كلمة السر، فيه حاجة تانية جوه.',
+      'gift.tap': 'دوس على العلبة',
+      'gift.pass': 'كلمة السر',
+      'gift.unlock': 'افتح',
+      'gift.wrong': 'كلمة السر مش صح. الهدية العامة مفتوحة لك برضه.',
+      'letter.eyebrow': 'خطاب',
+      'letter.h1': 'الخطاب بتاعك',
+      'letter.lede': 'دوس على الظرف.',
+      'letter.tap': 'دوس على الظرف تفتحه',
+      'letter.next': 'كمّل',
+      'greet.rel': 'علاقتنا',
+      'greet.change': 'غيّر',
+      'greet.gift': 'الهدية',
+      'greet.letter': 'الخطاب',
+      'msg.name': 'اسمك (اختياري)',
+      'msg.nameph': 'لو حابب تقول مين',
+      'msg.anon': 'ابعت من غير اسم',
+      'msg.confirm.title': 'وصلت رسالتك',
+      'msg.confirm.sub': 'شكرًا إنك كتبت. هتوصل لحسين لوحده.',
       'time.now': 'دلوقتي'
     },
     en: {
@@ -186,8 +223,44 @@
       'detail.unread': 'Mark unread',
       'detail.close': 'Close',
       'detail.noname': 'No name',
-      'time.now': 'now'
-    }
+      'time.now': 'now',
+      'meet.eyebrow': '12/12 · Step 2 of 3',
+      'meet.h1': 'When did we first meet?',
+      'meet.lede': 'The date goes into your letter and the counter. If you do not remember exactly, pick the closest.',
+      'meet.exact': 'Exact date',
+      'meet.approx': 'Month and year',
+      'meet.unknown': 'I do not remember the date',
+      'meet.day': 'Day',
+      'meet.month': 'Month',
+      'meet.year': 'Year',
+      'meet.monthA': 'Month (approximate)',
+      'meet.cta': 'Continue',
+      'meet.hint': 'No problem, we will carry on without a date.',
+      'rel.eyebrow': '12/12 · Step 3 of 3',
+      'rel.h1': 'What are we to each other?',
+      'rel.lede': 'Pick what fits best. Nothing is guessed from your name; the choice is yours.',
+      'rel.cta': 'Continue',
+      'gift.eyebrow': 'A secret gift',
+      'gift.h1': 'Something is waiting for you',
+      'gift.lede': 'Tap the box to open it. If you have the password, there is something else inside.',
+      'gift.tap': 'Tap the box',
+      'gift.pass': 'Password',
+      'gift.unlock': 'Open',
+      'gift.wrong': 'That password is not right. The public gift is still open to you.',
+      'letter.eyebrow': 'A letter',
+      'letter.h1': 'Your letter',
+      'letter.lede': 'Tap the envelope.',
+      'letter.tap': 'Tap the envelope to open it',
+      'letter.next': 'Continue',
+      'greet.rel': 'Relationship',
+      'greet.change': 'Change',
+      'greet.gift': 'The gift',
+      'greet.letter': 'The letter',
+      'msg.name': 'Your name (optional)',
+      'msg.nameph': 'If you want to say who',
+      'msg.anon': 'Send without a name',
+      'msg.confirm.title': 'Your message arrived',
+      'msg.confirm.sub': 'Thank you for writing. It reaches Hussein alone.',    }
   };
 
   /* ---- greeting copy, driven by the tone selector ----------------------- */
@@ -232,13 +305,17 @@
   function getProfile() {
     try {
       var raw = localStorage.getItem(STORE_PROFILE);
-      if (!raw) { return { name: '', tone: 'female' }; }
+      if (!raw) { return { name: '', tone: 'neutral', rel: '', met: { mode: 'unknown', y: null, m: null, d: null } }; }
       var p = JSON.parse(raw) || {};
+      var tone = ['male', 'female', 'neutral'].indexOf(p.tone) >= 0 ? p.tone : 'neutral';
+      var rel = typeof p.rel === 'string' ? p.rel : '';
       return {
         name: typeof p.name === 'string' ? p.name : '',
-        tone: ['male', 'female', 'neutral'].indexOf(p.tone) >= 0 ? p.tone : 'female'
+        tone: tone,
+        rel: rel,
+        met: (p.met && typeof p.met === 'object') ? p.met : { mode: 'unknown', y: null, m: null, d: null }
       };
-    } catch (e) { return { name: '', tone: 'female' }; }
+    } catch (e) { return { name: '', tone: 'neutral', rel: '', met: { mode: 'unknown', y: null, m: null, d: null } }; }
   }
   function setProfile(p) {
     try { localStorage.setItem(STORE_PROFILE, JSON.stringify(p)); } catch (e) {}
@@ -349,8 +426,10 @@
           return;
         }
         if (hint) { hint.hidden = true; }
-        setProfile({ name: name.slice(0, 40), tone: tone });
-        window.location.href = 'greeting.html?n=' + encodeURIComponent(name.slice(0, 40)) + '&t=' + encodeURIComponent(tone);
+        var pr = getProfile();
+        pr.name = name.slice(0, 40);
+        setProfile(pr);
+        window.location.href = 'meet.html';
       });
     }
   }
@@ -384,22 +463,13 @@
       });
     }
     paint();
-
-    document.querySelectorAll('[data-tone]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        tone = el.getAttribute('data-tone');
-        var p = getProfile();
-        p.tone = tone;
-        setProfile(p);
-        paint();
-      });
-    });
+    if (window.XP) { window.XP.paintGreeting(); }
 
     var shareBtn = document.getElementById('shareBtn');
     if (shareBtn) {
       shareBtn.addEventListener('click', function () {
-        var copy = (GREET[lang] || GREET.ar)[tone] || GREET.ar.female;
-        var text = copy.h + '\n' + copy.b.replace('{name}', profile.name);
+        var copy = window.XP ? window.XP.copyFor(profile.rel, profile.name) : { h: '', b: '' };
+        var text = copy.h + '\n' + copy.b;
         if (navigator.share) {
           navigator.share({ title: t('doc.title'), text: text, url: location.href }).catch(function () {});
         } else if (navigator.clipboard) {
@@ -416,7 +486,11 @@
     var count = document.getElementById('msgCount');
     var btn = document.getElementById('msgSend');
     var note = document.getElementById('msgNote');
+    var nameInput = document.getElementById('msgName');
+    var anon = document.getElementById('msgAnon');
+    var confirmBox = document.getElementById('msgConfirm');
     var profile = getProfile();
+    if (nameInput && !nameInput.value) { nameInput.value = profile.name || ''; }
     var q = qs();
     if (q.n) {
       profile.name = String(q.n).slice(0, 40);
@@ -462,9 +536,30 @@
       var old = label ? label.textContent : '';
       if (label) { label.textContent = t('msg.sending'); }
 
-      window.FB.submitMessage({ name: profile.name, tone: profile.tone, text: text, lang: lang })
+      var anonOn = !!(anon && anon.checked);
+      var sendName = anonOn ? '' : String((nameInput && nameInput.value) || profile.name || '').trim().slice(0, 40);
+      var met = profile.met || {};
+      window.FB.submitMessage({
+        name: sendName,
+        tone: anonOn ? 'neutral' : profile.tone,
+        rel: profile.rel || 'general',
+        metMode: met.mode || 'unknown',
+        metY: met.y, metM: met.m, metD: met.d,
+        anon: anonOn,
+        text: text,
+        lang: lang
+      })
         .then(function () {
-          showNote('ok', t('msg.ok'));
+          if (confirmBox) {
+            confirmBox.hidden = false;
+            var cname = document.getElementById('confirmName');
+            if (cname) { cname.textContent = anonOn ? '' : sendName; }
+            var form2 = document.getElementById('msgForm');
+            if (form2) { form2.hidden = true; }
+            confirmBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          } else {
+            showNote('ok', t('msg.ok'));
+          }
           if (area) { area.value = ''; }
           paintCount();
         })

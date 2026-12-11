@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#060608">
+<meta name="theme-color" content="#12061c">
 <meta name="description" content="12/12 — تحيتك المكتوبة لك وحدك.">
 <title>12/12 — تحيتك</title>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -39,18 +39,27 @@
       <p class="msg" id="greetBody"></p>
       <div class="sig" data-i18n="greet.sig"></div>
 
-      <div class="field" style="margin-top:clamp(12px,1.6vw,18px)">
-        <span class="group-label" id="greetToneLabel" style="text-align:center" data-i18n="greet.tone"></span>
-        <div class="pills" role="radiogroup" aria-labelledby="greetToneLabel" style="max-width:340px;margin:0 auto">
-          <button class="pill" type="button" role="radio" aria-checked="false" data-tone="male"><span data-i18n="tone.male"></span></button>
-          <button class="pill" type="button" role="radio" aria-checked="true" data-tone="female"><span data-i18n="tone.female"></span></button>
-          <button class="pill" type="button" role="radio" aria-checked="false" data-tone="neutral"><span data-i18n="tone.neutral"></span></button>
+      <div class="rel-line" style="text-align:center;font-size:11.5px;color:var(--faint);margin-top:10px">
+        <span data-i18n="greet.rel"></span>: <b id="greetRel" style="color:var(--g2);font-weight:600"></b>
+        · <a href="relations.html" data-i18n="greet.change" style="color:inherit;text-decoration:underline"></a>
+      </div>
+
+      <div class="counter" id="counter" hidden>
+        <div class="ctitle" id="cTitle">كل ثانية بتعدّ</div>
+        <div class="units">
+          <div class="unit"><span class="n" id="cYears">٠</span><span class="l" id="uY">سنوات</span></div>
+          <div class="unit"><span class="n" id="cMonths">٠</span><span class="l" id="uM">شهور</span></div>
+          <div class="unit"><span class="n" id="cDays">٠</span><span class="l" id="uD">أيام</span></div>
         </div>
+        <span class="live" id="cLive" dir="ltr">٠٠:٠٠:٠٠</span>
+        <span class="approx" id="cApprox"></span>
       </div>
 
       <div class="actions actions-center">
-        <button class="btn btn-solid" type="button" id="shareBtn"><span data-i18n="greet.share"></span><span class="arrow" aria-hidden="true">←</span></button>
-        <a class="btn btn-quiet" href="message.html" data-i18n="greet.msg">ابعت رسالة خاصة</a>
+        <a class="btn btn-solid" href="gift.html"><span data-i18n="greet.gift"></span><span class="arrow" aria-hidden="true">←</span></a>
+        <a class="btn btn-quiet" href="letter.html" data-i18n="greet.letter"></a>
+        <a class="btn btn-quiet" href="message.html" data-i18n="greet.msg"></a>
+        <button class="btn btn-quiet" type="button" id="shareBtn" data-i18n="greet.share"></button>
       </div>
     </section>
   </main>
@@ -64,5 +73,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/fx.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/experience.js"></script>
 </body>
 </html>

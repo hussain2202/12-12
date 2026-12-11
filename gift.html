@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061c">
+<meta name="description" content="12/12 — احتفال فاخر.">
+<title>12/12 — الهدية</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="gift" data-particles="44" data-bursts='[[10,18,120,20,"far"],[90,24,100,20,"far"],[82,80,140,24,"near"],[6,84,90,18,"far"]]'>
+<div class="frame" aria-hidden="true"></div>
+<div class="stage">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="12/12">
+      <span class="mark gold">12<i>/</i>12</span>
+      <span class="brand-sub" data-i18n="brand.sub"></span>
+    </a>
+    <div class="top-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="English">
+        <b data-lang="ar">العربية</b><span aria-hidden="true">·</span><span data-lang="en">EN</span>
+      </button>
+      <a class="ghost" href="index.html" data-i18n="nav.restart"></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card" aria-labelledby="head">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <div class="eyebrow" data-i18n="gift.eyebrow"></div>
+      <h1 class="display" id="head" data-i18n="gift.h1"></h1>
+      <p class="lede" data-i18n="gift.lede"></p>
+
+      <div class="gift-stage">
+        <button class="giftbox" type="button" id="giftBox" aria-label="الهدية">
+          <span class="bow" aria-hidden="true"></span>
+          <span class="lid" aria-hidden="true"></span>
+          <span class="box" aria-hidden="true"></span>
+        </button>
+        <p class="gift-hint" data-i18n="gift.tap"></p>
+
+        <form id="giftForm" style="width:min(360px,100%)" hidden novalidate>
+          <div class="field">
+            <label class="field-label" for="giftPass" data-i18n="gift.pass"></label>
+            <input id="giftPass" type="password" autocomplete="off" dir="ltr">
+          </div>
+          <div class="actions actions-center">
+            <button class="btn btn-solid" type="submit"><span data-i18n="gift.unlock"></span><span class="arrow" aria-hidden="true">←</span></button>
+          </div>
+        </form>
+        <p class="notice bad" id="giftNote" hidden></p>
+
+        <div id="giftOut" hidden>
+          <div class="gift-body" id="giftTitle" style="font-family:var(--display);font-weight:800;font-size:22px;color:var(--g1);margin-bottom:10px"></div>
+          <p class="gift-body" id="giftBody"></p>
+        </div>
+      </div>
+
+      <div class="actions actions-center" style="margin-top:22px">
+        <a class="btn btn-quiet" href="letter.html" data-i18n="letter.next"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span>١٢ / ١٢ / ٢٠٢٦</span>
+    <span><span class="dia" aria-hidden="true"></span></span>
+  </footer>
+
+</div>
+<script src="config.js"></script>
+<script src="assets/js/firebase.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/experience.js"></script>
+</body>
+</html>

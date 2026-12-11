@@ -65,6 +65,9 @@
   }
 
   /* ---- visitor: send a private message ---------------------------------- */
+  var REL_IDS = ['friend_m', 'friend_f', 'best_m', 'best_f', 'girlfriend', 'special', 'acquaintance', 'general'];
+  var MET_MODES = ['exact', 'approx', 'unknown'];
+
   function submitMessage(payload) {
     var data = {
       name: String((payload && payload.name) || '').slice(0, 80),
@@ -74,8 +77,25 @@
       read: false,
       createdAt: window.firebase.firestore.FieldValue.serverTimestamp()
     };
+    // الحقول الجديدة بتتبعت لو القواعد المنشورة بتسمح بها. لو القواعد القديمة
+    // لسه منشورة، الإرسال بيرجع permission-denied وبنعيد تاني بالحقول القديمة.
+    var full = Object.assign({}, data);
+    if (payload) {
+      full.rel = REL_IDS.indexOf(payload.rel) >= 0 ? payload.rel : 'general';
+      full.metMode = MET_MODES.indexOf(payload.metMode) >= 0 ? payload.metMode : 'unknown';
+      full.metY = (payload.metY === null || payload.metY === undefined) ? null : parseInt(payload.metY, 10);
+      full.metM = (payload.metM === null || payload.metM === undefined) ? null : parseInt(payload.metM, 10);
+      full.metD = (payload.metD === null || payload.metD === undefined) ? null : parseInt(payload.metD, 10);
+      full.anon = payload.anon === true;
+    }
     return boot().then(function (ctx) {
-      return ctx.db.collection(COLLECTION).add(data);
+      return ctx.db.collection(COLLECTION).add(full).catch(function (err) {
+        var code = (err && err.code) || '';
+        if (code.indexOf('permission') >= 0) {
+          return ctx.db.collection(COLLECTION).add(data);
+        }
+        throw err;
+      });
     }).then(function (ref) {
       return { ok: true, id: ref.id };
     });

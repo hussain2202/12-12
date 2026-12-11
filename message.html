@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#060608">
+<meta name="theme-color" content="#12061c">
 <meta name="description" content="12/12 — ابعت رسالة خاصة.">
 <title>12/12 — رسالة خاصة</title>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -38,12 +38,21 @@
 
       <form id="msgForm" novalidate>
         <div class="field">
+          <label class="field-label" for="msgName" data-i18n="msg.name"></label>
+          <input id="msgName" type="text" dir="auto" maxlength="40" data-i18n-ph="msg.nameph" autocomplete="given-name">
+        </div>
+        <div class="field">
           <label class="field-label" for="msgText" data-i18n="msg.label"></label>
           <textarea id="msgText" maxlength="2000" data-i18n-ph="msg.ph" data-i18n-aria="msg.label" aria-label="رسالتك"></textarea>
           <div class="meta-row">
             <span class="count" id="msgCount">٠ / ٢٠٠٠</span>
-            <span class="anon" data-i18n="msg.anon"></span>
           </div>
+        </div>
+        <div class="field">
+          <label class="anon" for="msgAnon" style="display:flex;align-items:center;gap:9px;cursor:pointer">
+            <input id="msgAnon" type="checkbox" style="width:17px;height:17px;accent-color:#ff9ecb">
+            <span data-i18n="msg.anon"></span>
+          </label>
         </div>
 
         <div class="actions">
@@ -52,6 +61,12 @@
 
         <div class="notice" id="msgNote" role="status" aria-live="polite" hidden></div>
       </form>
+
+      <div class="confirm" id="msgConfirm" hidden>
+        <div class="big" data-i18n="msg.confirm.title"></div>
+        <div class="sub" data-i18n="msg.confirm.sub"></div>
+        <div class="hearts" aria-hidden="true">♥ ♥ ♥</div>
+      </div>
     </section>
   </main>
 
@@ -65,5 +80,6 @@
 <script src="assets/js/firebase.js"></script>
 <script src="assets/js/fx.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/experience.js"></script>
 </body>
 </html>
