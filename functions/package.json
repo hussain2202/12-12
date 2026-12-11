@@ -1,0 +1,11 @@
+{
+  "name": "1212-whatsapp-notice",
+  "description": "Optional WhatsApp notification for new 12/12 messages",
+  "engines": { "node": "20" },
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^5.1.1"
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060608">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="12/12 — لوحة الرسائل.">
+<title>12/12 — لوحة الإدارة</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="admin" data-particles="20" data-bursts='[[16,20,100,18,"far"],[84,30,90,16,"far"]]'>
+<div class="frame" aria-hidden="true"></div>
+<div class="stage">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="12/12">
+      <span class="mark gold">12<i>/</i>12</span>
+      <span class="brand-sub" data-i18n="admin.title">لوحة الإدارة</span>
+    </a>
+    <div class="top-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="English">
+        <b data-lang="ar">العربية</b><span aria-hidden="true">·</span><span data-lang="en">EN</span>
+      </button>
+      <button class="ghost" id="signOutBtn" type="button" hidden data-i18n="admin.signout">خروج</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="admin-wrap">
+
+      <!-- sign in ------------------------------------------------------- -->
+      <section id="loginView" class="login-card" aria-labelledby="loginHead">
+        <div class="card">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="eyebrow" data-i18n="admin.login.kicker"></div>
+          <h1 class="display" id="loginHead" data-i18n="admin.login.h1"></h1>
+          <p class="lede" data-i18n="admin.login.lede"></p>
+
+          <div class="notice" id="fbNotice" hidden></div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="adminEmail" data-i18n="admin.email"></label>
+              <input id="adminEmail" type="email" dir="ltr" autocomplete="username" inputmode="email" spellcheck="false">
+            </div>
+            <div class="field" style="margin-top:16px">
+              <label class="field-label" for="adminPass" data-i18n="admin.password"></label>
+              <input id="adminPass" type="password" dir="ltr" autocomplete="current-password">
+            </div>
+            <button class="btn btn-solid" type="submit" id="loginBtn"><span data-i18n="admin.signin"></span></button>
+            <div class="notice bad" id="loginNote" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- dashboard ----------------------------------------------------- -->
+      <section id="dashView" hidden>
+        <div class="dash">
+          <aside class="side">
+            <div>
+              <div class="mark gold">12<i>/</i>12</div>
+              <div class="sub" data-i18n="admin.title"></div>
+            </div>
+            <nav>
+              <button type="button" class="on" data-nav="all"><span data-i18n="admin.nav.inbox"></span><span class="count" id="cAll">٠</span></button>
+              <button type="button" data-nav="unread"><span data-i18n="admin.nav.unread"></span><span class="count" id="cUnread">٠</span></button>
+              <button type="button" data-nav="read"><span data-i18n="admin.nav.read"></span><span class="count" id="cRead">٠</span></button>
+            </nav>
+            <div class="who" id="whoEmail"></div>
+          </aside>
+
+          <div class="dash-main">
+            <div class="head">
+              <div>
+                <div class="kicker" data-i18n="admin.kicker"></div>
+                <h1 data-i18n="admin.h1"></h1>
+              </div>
+              <button class="ghost" type="button" id="refreshBtn" data-i18n="admin.refresh">تحديث</button>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><div class="k" data-i18n="stat.total"></div><div class="v" id="sTotal">٠</div></div>
+              <div class="stat"><div class="k" data-i18n="stat.unread"></div><div class="v" id="sUnread">٠</div></div>
+              <div class="stat"><div class="k" data-i18n="stat.today"></div><div class="v" id="sToday">٠</div></div>
+              <div class="stat"><div class="k" data-i18n="stat.tones"></div><div class="v" id="sTones">٠</div></div>
+            </div>
+
+            <div class="toolbar">
+              <div class="search">
+                <input id="q" type="search" data-i18n-ph="admin.search" aria-label="search" autocomplete="off">
+              </div>
+              <div class="chips" role="group">
+                <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all"></button>
+                <button class="chip" type="button" data-filter="unread" aria-pressed="false" data-i18n="filter.unread"></button>
+                <button class="chip" type="button" data-filter="read" aria-pressed="false" data-i18n="filter.read"></button>
+                <button class="chip" type="button" data-filter="tone:male" aria-pressed="false" data-i18n="filter.male"></button>
+                <button class="chip" type="button" data-filter="tone:female" aria-pressed="false" data-i18n="filter.female"></button>
+                <button class="chip" type="button" data-filter="tone:neutral" aria-pressed="false" data-i18n="filter.neutral"></button>
+              </div>
+            </div>
+
+            <div class="list">
+              <div class="lhead">
+                <span data-i18n="list.name"></span>
+                <span data-i18n="list.preview"></span>
+                <span style="text-align:end" data-i18n="list.time"></span>
+                <span style="text-align:end" data-i18n="list.state"></span>
+              </div>
+              <div id="rows"></div>
+              <div class="empty" id="empty" hidden data-i18n="empty.none"></div>
+            </div>
+
+            <div class="detail" id="detail" hidden>
+              <div class="dh">
+                <div>
+                  <div class="t" data-i18n="detail.kicker"></div>
+                  <div class="who2" id="dName"></div>
+                  <div class="meta" id="dMeta"></div>
+                </div>
+                <span class="badge" id="dBadge"></span>
+              </div>
+              <div class="body" id="dBody" dir="auto"></div>
+              <div class="acts">
+                <button class="btn btn-quiet" type="button" id="dToggle"></button>
+                <button class="btn btn-quiet" type="button" id="dClose" data-i18n="detail.close"></button>
+              </div>
+            </div>
+
+            <div class="notice bad" id="dashNote" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footbar">
+    <span>١٢ / ١٢ / ٢٠٢٦</span>
+    <span><span class="dia" aria-hidden="true"></span></span>
+  </footer>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="assets/js/firebase.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// 12/12 — قواعد Firestore
+// الزائر بيقدر يعمل رسالة جديدة بس (create) وبشروط محددة.
+// قراءة الرسائل وتعديلها وحذفها للأدمن المسجّل دخول بس.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /messages/{messageId} {
+
+      // الزائر: إنشاء فقط، بالحقول المسموحة، وبحد أقصى للنص والاسم.
+      // أي حد يحاول يقرأ أو يعدّل أو يحذف من غير تسجيل دخول بيترفض.
+      allow create: if
+        request.resource.data.keys().hasOnly(['name', 'tone', 'text', 'lang', 'read', 'createdAt']) &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() <= 80 &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() > 0 &&
+        request.resource.data.text.size() <= 2000 &&
+        request.resource.data.tone in ['male', 'female', 'neutral'] &&
+        request.resource.data.lang in ['ar', 'en'] &&
+        request.resource.data.read == false &&
+        request.resource.data.createdAt == request.time;
+
+      // الأدمن: أي حساب مسجّل دخول في Firebase Auth.
+      // لتقييد اللوحة بحساب واحد: بدّل الشرط بـ
+      //   request.auth.uid == 'UID_HERE'
+      allow read, delete: if request.auth != null;
+
+      // التعديل المسموح للأدمن: علامة مقروء فقط، من غير تغيير نص الرسالة.
+      allow update: if request.auth != null &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+    }
+
+    // أي مسار تاني مقفول.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
