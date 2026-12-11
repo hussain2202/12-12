@@ -542,6 +542,9 @@
 
     if (!window.FB || !window.FB.configured) {
       showNote('', t('msg.offline'));
+    } else if (window.FB.boot) {
+      // تحميل مسبق للـ SDK عشان أول إرسال ميلاقيش تأخير
+      try { window.FB.boot().catch(function () {}); } catch (e) {}
     }
 
     if (!form) { return; }
@@ -565,16 +568,26 @@
       var anonOn = !!(anon && anon.checked);
       var sendName = anonOn ? '' : String((nameInput && nameInput.value) || profile.name || '').trim().slice(0, 40);
       var met = profile.met || {};
-      window.FB.submitMessage({
-        name: sendName,
-        tone: anonOn ? 'neutral' : profile.tone,
-        rel: profile.rel || 'general',
-        metMode: met.mode || 'unknown',
-        metY: met.y, metM: met.m, metD: met.d,
-        anon: anonOn,
-        text: text,
-        lang: lang
-      })
+      var pending;
+      try {
+        pending = window.FB.submitMessage({
+          name: sendName,
+          tone: anonOn ? 'neutral' : profile.tone,
+          rel: profile.rel || 'general',
+          metMode: met.mode || 'unknown',
+          metY: met.y, metM: met.m, metD: met.d,
+          anon: anonOn,
+          text: text,
+          lang: lang
+        });
+      } catch (err) {
+        // لو الإرسال وقع قبل ما يرجّع promise، الزرار ميفضلش معلّق
+        btn.disabled = false;
+        if (label) { label.textContent = old || t('msg.cta'); }
+        showNote('bad', t('msg.error'));
+        return;
+      }
+      pending
         .then(function () {
           if (confirmBox) {
             confirmBox.hidden = false;
